@@ -1,47 +1,52 @@
-<h1 align="center">🎫 Totelepep.mu Ticket Checker</h1>
+<h1 align="center">⚽ Yashvir Gaming Football Ticket Tracker (v2.0)</h1>
 
 <p align="center">
-  A sleek, dark-themed desktop GUI to check <strong>Totelepep.mu (totelepep.mu)</strong> betting ticket statuses — built with <strong>PySide6</strong>.
+  A sleek, dark-themed desktop GUI to track <strong>Totelepep.mu</strong> football betting tickets in real time — built with <strong>PySide6</strong> and compiled with <strong>Nuitka</strong>.
 </p>
 
 <p align="center">
+  <img alt="Version" src="https://img.shields.io/badge/version-2.0.0-7c5cff?style=flat-square">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows-blue?style=flat-square">
-  <img alt="Python" src="https://img.shields.io/badge/python-3.9%2B-yellow?style=flat-square">
+  <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-yellow?style=flat-square">
   <img alt="Framework" src="https://img.shields.io/badge/GUI-PySide6-7c5cff?style=flat-square">
+  <img alt="Compiler" src="https://img.shields.io/badge/build-Nuitka%204.1.3-orange?style=flat-square">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-green?style=flat-square">
 </p>
+
+---
+
+<h2>🆕 What's New in v2.0</h2>
+
+<ul>
+  <li>🔄 <strong>Live Auto-Refresh</strong> — polls every 2 minutes with a countdown timer and automatically stops once the ticket is settled (<code>WINNER</code> or <code>LOSER</code>)</li>
+  <li>📊 <strong>Live Progress Bar &amp; Counter</strong> — instant <code>WIN / LOS / UND</code> summary strip and visual settlement bar</li>
+  <li>📈 <strong>Remaining Odds Calculator</strong> — multiplies the odds of all pending (<code>UND</code>) legs automatically</li>
+  <li>🔎 <strong>Smart Table Filters</strong> — one-click filter buttons for <code>All</code>, <code>Pending (UND)</code>, <code>Won (WIN)</code>, and <code>Lost (LOS)</code></li>
+  <li>🗂️ <strong>Ticket History (<code>Tickets.txt</code>)</strong> — automatically saves and reloads your recent tickets in a quick-pick dropdown</li>
+  <li>🔔 <strong>Sound Alerts</strong> — plays a subtle alert chime when a leg flips status during auto-refresh</li>
+  <li>📺 <strong>Watch Live / Highlights Button</strong> — opens your configured league or highlights website directly in the user's default browser (no bloated embedded Chromium/ffmpeg)</li>
+  <li>📋 <strong>Copy Summary to Clipboard</strong> — export a clean text summary of any ticket for Discord, WhatsApp, or comments</li>
+  <li>ℹ️ <strong>About / Credits Tab</strong> — built-in disclaimer, tool description, and clickable links to Yashvir Gaming's GitHub &amp; YouTube</li>
+</ul>
 
 ---
 
 <h2>📸 Preview</h2>
 
 <p align="center">
-  <em>Paste a ticket number, hit Search, and get a color-coded table of every leg — green for wins, red for losses, yellow for pending.</em>
+  <em>Paste a ticket number, hit Submit, and get a color-coded table of every leg — green for wins, red for losses, yellow for pending.</em>
 </p>
 
 <table align="center">
   <tr>
-    <td align="center"><b>Status Header</b></td>
+    <td align="center"><b>Status Header &amp; Progress</b></td>
     <td align="center"><b>Leg-by-Leg Table</b></td>
   </tr>
   <tr>
-    <td>Shows overall ticket status (WINNER / LOSER / UNDECIDED), booking ref, and booking date at a glance.</td>
-    <td>Every match is broken down with time, cleaned-up match name, market, pick, odds, and result — each row tinted by outcome.</td>
+    <td>Shows overall ticket status (WINNER / LOSER / UNDECIDED), WIN/LOS/UND counts, remaining odds multiplier, progress bar, booking ref, and date.</td>
+    <td>Every match is broken down with time, cleaned-up match name, market, pick, odds, and result — each row tinted by outcome and filterable.</td>
   </tr>
 </table>
-
----
-
-<h2>✨ Features</h2>
-
-<ul>
-  <li>🔍 <strong>Instant lookup</strong> — paste any Totelepep.mu ticket number and search with one click (or hit Enter)</li>
-  <li>🎨 <strong>Color-coded results</strong> — WIN (green), LOSS (red), and PENDING/UND (yellow) rows are visually distinct</li>
-  <li>🧾 <strong>Full leg breakdown</strong> — time, match, market, pick, and odds for every selection on the ticket</li>
-  <li>🌙 <strong>Dark theme UI</strong> — clean, modern, easy on the eyes</li>
-  <li>⚡ <strong>Non-blocking requests</strong> — API calls run on a background thread so the UI never freezes</li>
-  <li>🧠 <strong>Smart name cleanup</strong> — raw competition strings are parsed into readable "Country / League / Team v Team" format</li>
-</ul>
 
 ---
 
@@ -52,15 +57,16 @@
 <h2>🛠️ Tech Stack</h2>
 
 <table>
-  <tr><th>Component</th><th>Library</th></tr>
+  <tr><th>Component</th><th>Library / Tool</th></tr>
   <tr><td>GUI Framework</td><td><a href="https://doc.qt.io/qtforpython/">PySide6</a></td></tr>
   <tr><td>HTTP Requests</td><td><a href="https://docs.python-requests.org/">requests</a></td></tr>
-  <tr><td>Threading</td><td>PySide6 <code>QThread</code> (built-in)</td></tr>
+  <tr><td>Threading &amp; Timers</td><td>PySide6 <code>QThread</code> &amp; <code>QTimer</code> (built-in)</td></tr>
+  <tr><td>Executable Build</td><td><a href="https://nuitka.net/">Nuitka 4.1.3</a> (MSVC, GUI mode)</td></tr>
 </table>
 
 ---
 
-<h2>📦 Installation</h2>
+<h2>📦 Installation &amp; Running from Source</h2>
 
 <h3>1. Clone the repository</h3>
 
@@ -79,9 +85,38 @@ cd Totelepep.mu-Ticket-Checker
 requests
 </code></pre>
 
-<h3>3. Run the app</h3>
+<h3>3. Customize the Live / Highlights URL</h3>
+
+<p>Open <code>ticket_checker.py</code> and replace line 18 with your preferred official league or highlights website:</p>
+
+<pre><code>LIVE_URL = "https://put-your-website-here.com"
+</code></pre>
+
+<h3>4. Run the app</h3>
 
 <pre><code>python ticket_checker.py
+</code></pre>
+
+---
+
+<h2>🏗️ Building the Standalone EXE (Nuitka)</h2>
+
+<p>Run <code>NuitkaBuilder.bat</code> to compile a lightweight, console-free Windows executable:</p>
+
+<pre><code>@echo off
+python -m nuitka ^
+  --standalone ^
+  --onefile ^
+  --jobs=8 ^
+  --lto=yes ^
+  --enable-plugin=pyside6 ^
+  --windows-console-mode=disable ^
+  --windows-icon-from-ico=icon.ico ^
+  --include-module=requests ^
+  --include-module=webbrowser ^
+  --output-filename=YashvirGaming_Football_Ticket_Tracker.exe ^
+  --remove-output ^
+  ticket_checker.py
 </code></pre>
 
 ---
@@ -90,9 +125,10 @@ requests
 
 <ol>
   <li>Launch the app</li>
-  <li>Paste your ticket number into the input box (e.g. <code>AAD-6411128</code>)</li>
-  <li>Click <strong>Search</strong> or press <kbd>Enter</kbd></li>
-  <li>View the overall status and a full color-coded table of every leg on the ticket</li>
+  <li>Paste your ticket number into the input box (e.g. <code>AFF-8720304</code>) or pick a recent ticket from the dropdown</li>
+  <li>Click <strong>Submit</strong> or press <kbd>Enter</kbd></li>
+  <li>Optional: check <strong>Auto-refresh every 2 min</strong> to track live games hands-free</li>
+  <li>Use the filter buttons (<strong>All / Pending / Won / Lost</strong>) to focus on active legs</li>
 </ol>
 
 ---
@@ -100,8 +136,12 @@ requests
 <h2>📁 Project Structure</h2>
 
 <pre><code>Totelepep.mu-ticket-checker/
-├── ticket_checker.py     # Main application (GUI + logic)
+├── ticket_checker.py     # Main application (GUI + logic + About tab)
 ├── requirements.txt      # Python dependencies
+├── Launcher.bat          # Quick source launcher
+├── NuitkaBuilder.bat     # Nuitka 4.1.3 standalone GUI builder
+├── icon.ico              # Application icon
+├── Tickets.txt           # Auto-saved ticket history
 └── README.md             # You are here
 </code></pre>
 
@@ -109,7 +149,7 @@ requests
 
 <h2>🔌 API Reference</h2>
 
-<p>This app talks directly to Totelepep.mu's internal ticket-status endpoint:</p>
+<p>This app queries Totelepep.mu's internal ticket-status endpoint:</p>
 
 <table>
   <tr><th>Field</th><th>Value</th></tr>
@@ -118,7 +158,7 @@ requests
   <tr><td>Payload</td><td><code>TicketNumber={TICKET_ID}</code></td></tr>
 </table>
 
-<p><strong>Sample response fields used:</strong></p>
+<p><strong>Response fields used:</strong></p>
 
 <table>
   <tr><th>JSON Path</th><th>Displayed As</th></tr>
@@ -128,7 +168,7 @@ requests
   <tr><td><code>transaction.bets[].competitionName</code></td><td>Match column (cleaned + outcome parsed)</td></tr>
   <tr><td><code>transaction.bets[].marketCode</code></td><td>Market column</td></tr>
   <tr><td><code>transaction.bets[].optionName</code></td><td>Pick column</td></tr>
-  <tr><td><code>transaction.bets[].optionOdd</code></td><td>Odds column</td></tr>
+  <tr><td><code>transaction.bets[].optionOdd</code></td><td>Odds column &amp; remaining odds multiplier</td></tr>
   <tr><td><code>transaction.bets[].betTime</code></td><td>Time column</td></tr>
 </table>
 
@@ -153,10 +193,14 @@ requests
 <h2>🗺️ Roadmap</h2>
 
 <ul>
-  <li>[ ] Summary row (total won / lost / pending count)</li>
+  <li>[x] Summary row (total won / lost / pending count)</li>
+  <li>[x] Auto-refresh for pending tickets</li>
+  <li>[x] Ticket history loaded from <code>Tickets.txt</code></li>
+  <li>[x] Remaining odds multiplier &amp; progress bar</li>
+  <li>[x] Copy ticket summary to clipboard</li>
+  <li>[x] About / Credits tab with disclaimer</li>
   <li>[ ] Export results to CSV</li>
-  <li>[ ] Auto-refresh for pending tickets</li>
-  <li>[ ] Multi-ticket batch lookup from a text file</li>
+  <li>[ ] Multi-ticket batch lookup dashboard</li>
   <li>[ ] Light theme toggle</li>
 </ul>
 
@@ -165,17 +209,20 @@ requests
 <h2>⚠️ Disclaimer</h2>
 
 <p>
-This tool queries a third-party public-facing API and is intended for personal, informational use only —
-checking the status of your own betting tickets. It is not affiliated with or endorsed by Totelepep.mu.
-Use responsibly and in accordance with the website's terms of service.
+This tool is an independent personal project created by <strong>Yashvir Gaming</strong> and is intended for
+personal, informational use only — checking the status of your own tickets. It is <strong>NOT affiliated with,
+endorsed by, sponsored by, or officially connected to Totelepep.mu</strong>. Use responsibly and in accordance
+with the website's terms of service.
 </p>
 
 ---
 
-<h2>📄 License</h2>
+<h2>👨‍💻 Credits &amp; License</h2>
 
-<p>Distributed under the MIT License. See <code>LICENSE</code> for more information.</p>
-
----
+<p align="center">
+  Created by <strong><a href="https://github.com/YashvirGaming">Yashvir Gaming</a></strong> •
+  <a href="https://www.youtube.com/@Ishowspeed">YouTube</a><br/>
+  Distributed under the MIT License. See <code>LICENSE</code> for more information.
+</p>
 
 <p align="center">Built with 🖤 using PySide6</p>
